@@ -1,0 +1,16 @@
+name: Check source branch
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  check-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Only allow PRs from dev into main
+        run: |
+          if [ "${{ github.head_ref }}" != "dev" ]; then
+            echo "Les PR vers main doivent venir de la branche dev (reçu : ${{ github.head_ref }})."
+            exit 1
+          fi
